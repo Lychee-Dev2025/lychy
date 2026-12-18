@@ -1,0 +1,30 @@
+{
+  "mobile": {
+    "scores": {
+      "performance": 93,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "LCP": 2916.3572999999997,
+    "CLS": 0.0009101585640782303,
+    "TBT": 58,
+    "fetchTime": "2026-12-18T16:19:58.500Z",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/136.0.0.0 Safari/537.36",
+    "benchmarkIndex": 2885
+  },
+  "desktop": {
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "LCP": 623.239,
+    "CLS": 0.000009734516603399336,
+    "TBT": 0,
+    "fetchTime": "2026-12-18T16:20:07.513Z",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/136.0.0.0 Safari/537.36",
+    "benchmarkIndex": 2810
+  }
+}

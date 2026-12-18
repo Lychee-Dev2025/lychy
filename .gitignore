@@ -13,6 +13,15 @@ dist-ssr
 *.local
 .env
 .env.local
+.env.*
+!.env.example
+test-results/
+playwright-report/
+docs/performance/*.html
+docs/performance/desktop.json
+docs/performance/mobile.json
+docs/screenshots/*.png
+.vercel/
 
 # Editor directories and files
 .vscode/*

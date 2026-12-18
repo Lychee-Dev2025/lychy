@@ -1,90 +1,72 @@
-import React from 'react';
-import { motion, easeOut, type Variants } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { FaReact, FaNodeJs, FaAws, FaFigma } from 'react-icons/fa';
-import { SiFlutter, SiNextdotjs } from 'react-icons/si';
-import './Hero.css';
+import { ArrowDown, LayoutGrid } from "lucide-react";
+import { FaReact, FaNodeJs, FaAws, FaFigma } from "react-icons/fa";
+import { SiFlutter, SiNextdotjs } from "react-icons/si";
+import { ProjectButton } from "./UI";
+import { MotionSwitch } from "./preferences";
+import Orb from "./Orb";
 
-const techStack = [
-  { name: 'React Native', icon: <FaReact /> },
-  { name: 'Flutter', icon: <SiFlutter /> },
-  { name: 'Node.js', icon: <FaNodeJs /> },
-  { name: 'Next.js', icon: <SiNextdotjs /> },
-  { name: 'AWS', icon: <FaAws /> },
-  { name: 'Figma', icon: <FaFigma /> },
-];
+const stack = [
+  [FaReact, "React Native"],
+  [SiFlutter, "Flutter"],
+  [FaNodeJs, "Node.js"],
+  [SiNextdotjs, "Next.js"],
+  [FaAws, "AWS"],
+  [FaFigma, "Figma"],
+] as const;
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: easeOut } },
-};
-
-interface HeroProps {
-  onOpenContact: () => void;
-}
-
-const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
+export default function Hero({ onOpenContact }: { onOpenContact: () => void }) {
   return (
-    <section id="home" className="hero-section">
-      <div className="hero-glow"></div>
-      <motion.div 
-        className="container hero-content"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.h1 className="hero-headline" variants={itemVariants}>
-          We Build Your <span className="gradient-text">Digital Reality</span>
-        </motion.h1>
-
-        <motion.p className="hero-subtext" variants={itemVariants}>
-          High-performance software solutions that scale. From sleek mobile apps to robust backends, we bring your vision to life with cutting-edge technology and pixel-perfect design.
-        </motion.p>
-
-        <motion.div className="hero-cta-buttons" variants={itemVariants}>
-          <a 
-            href="#contact" 
-            onClick={(e) => {
-              e.preventDefault();
-              onOpenContact();
-            }}
-            className="btn btn-primary"
-          >
-            Let's Build It
-            <ArrowRight className="arrow-icon" size={20} />
+    <>
+      <section id="home" className="hero">
+        <div className="hero-grid container">
+          <div className="hero-copy">
+            <div className="availability">
+              <i />
+              Available for new projects
+            </div>
+            <h1 aria-label="We build your digital reality.">
+              <span className="heading-line">
+                <span>We build your</span>
+              </span>
+              <span className="heading-line">
+                <span>digital reality.</span>
+              </span>
+            </h1>
+            <p>
+              We design and build high-performance websites, mobile apps, and
+              software that scales with your business.
+            </p>
+            <div className="hero-actions">
+              <ProjectButton onClick={onOpenContact} />
+              <a className="button secondary" href="#projects">
+                <LayoutGrid size={17} />
+                View our work
+              </a>
+            </div>
+          </div>
+          <Orb />
+        </div>
+        <div className="hero-bottom container">
+          <a href="#projects">
+            <span>
+              <ArrowDown size={16} />
+            </span>
+            Scroll to explore
           </a>
-          <a href="#projects" className="btn btn-secondary">
-            View Work
-          </a>
-        </motion.div>
-
-        <hr className="hero-divider" />
-
-        <motion.div className="tech-stack" variants={containerVariants}>
-          <motion.span className="tech-stack-label" variants={itemVariants}>
-            Built With
-          </motion.span>
-          <motion.div className="tech-pills" variants={containerVariants}>
-            {techStack.map((tech, index) => (
-              <motion.div key={index} className="tech-pill" variants={itemVariants}>
-                {tech.name}
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.div>
-      </motion.div>
-    </section>
+          <MotionSwitch />
+        </div>
+      </section>
+      <div className="stack-strip">
+        <div className="stack container">
+          <span className="stack-label">Built with</span>
+          {stack.map(([Icon, label]) => (
+            <span key={label}>
+              <Icon aria-hidden="true" />
+              {label}
+            </span>
+          ))}
+        </div>
+      </div>
+    </>
   );
-};
-
-export default Hero;
+}

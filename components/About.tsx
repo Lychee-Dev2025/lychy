@@ -1,104 +1,102 @@
-import React from 'react';
-import { motion, easeOut, type Variants } from 'framer-motion';
-import { Target, Zap, Users, ShieldCheck, Heart, Globe } from 'lucide-react';
-import './About.css';
+import { useRef } from "react";
+import { m, useScroll, useTransform } from "framer-motion";
+import {
+  ArrowUpRight,
+  Target,
+  Users,
+  ShieldCheck,
+  Zap,
+  Heart,
+  Globe,
+} from "lucide-react";
+import { Reveal } from "./UI";
+import { useMotionOff } from "./preferences";
+import Stats from "./Stats";
 
 const values = [
-  {
-    icon: Target,
-    title: "Precision Engineering",
-    description: "We adhere to strict coding standards. Every pixel is placed with purpose, and every line of code is optimized for performance."
-  },
-  {
-    icon: Zap,
-    title: "Rapid Delivery",
-    description: "Time is money. Our agile workflow ensures that we deliver high-quality MVPs and full-scale products on schedule."
-  },
-  {
-    icon: Users,
-    title: "Client-Centric",
-    description: "We believe in transparent communication. You are involved at every stage, ensuring the final product matches your vision perfectly."
-  },
-  {
-    icon: ShieldCheck,
-    title: "Security First",
-    description: "We build with security in mind from day one, protecting your data and your users with industry-standard practices."
-  },
-  {
-    icon: Heart,
-    title: "Passionate Team",
-    description: "We love what we do. That passion translates into products that feel alive, polished, and enjoyable to use."
-  },
-  {
-    icon: Globe,
-    title: "Global Standards",
-    description: "Our solutions are built to scale and perform worldwide."
-  }
-];
+  [
+    Target,
+    "Precision engineering",
+    "We follow strict coding standards and refine the details that affect speed and usability.",
+  ],
+  [
+    Zap,
+    "Rapid delivery",
+    "Short, focused sprints help us deliver both MVPs and full-scale products on schedule.",
+  ],
+  [
+    Users,
+    "Built with you",
+    "We share progress and bring you into decisions from the first call to the final handover.",
+  ],
+  [
+    ShieldCheck,
+    "Security first",
+    "We plan how to protect your users and their data from the start of every project.",
+  ],
+  [
+    Heart,
+    "A passionate team",
+    "We take as much care with the code behind the interface as we do with the details you see.",
+  ],
+  [
+    Globe,
+    "Global standards",
+    "We build for growth, with products that can scale and perform for people around the world.",
+  ],
+] as const;
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: easeOut } },
-};
-
-const About: React.FC = () => {
+export default function About() {
+  const section = useRef<HTMLElement>(null);
+  const motionOff = useMotionOff();
+  const { scrollYProgress } = useScroll({
+    target: section,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [34, -34]);
   return (
-    <section id="about" className="about-section">
-      <div className="container">
-        <motion.div 
-          className="about-header"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="section-label">Who We Are</p>
-          <h3 className="about-title">
-            More Than Just Code. We Are Your <span className="gradient-text">Digital Partners</span>.
-          </h3>
-          <p className="about-description">
-            At Lychy, we bridge the gap between complex technology and human experience. 
-            We don't just write code; we architect solutions that drive growth, efficiency, and user satisfaction.
+    <section
+      ref={section}
+      id="about"
+      className="section container about-section"
+    >
+      <Reveal className="about-grid">
+        <div>
+          <p className="eyebrow">04 / Who we are</p>
+          <h2>
+            Small team.
+            <br />
+            <span className="muted">Shared ambition.</span>
+          </h2>
+        </div>
+        <m.div style={{ y: motionOff ? 0 : y }} className="about-copy">
+          <p>
+            We’re Lychy, your design and development partners in Islamabad,
+            Pakistan.
           </p>
-        </motion.div>
-
-        <motion.div 
-          className="values-grid"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          {values.map((item, index) => {
-            const isLarge = (index % 4 === 0) || (index % 4 === 3);
-            return (
-              <motion.div
-                key={index}
-                className={`value-card ${isLarge ? 'large' : ''}`}
-                variants={itemVariants}
-              >
-                <div className="icon-container">
-                  <item.icon size={24} />
-                </div>
-                <h4 className="value-title">{item.title}</h4>
-                <p className="value-description">{item.description}</p>
-              </motion.div>
-            )
-          })}
-        </motion.div>
+          <p>
+            We work with clients worldwide to turn complex technology into
+            products people find easy to use. You work directly with the team
+            behind the design and the code.
+          </p>
+          <a className="text-button" href="mailto:hello@lychy.dev">
+            Get to know us <ArrowUpRight size={17} />
+          </a>
+        </m.div>
+      </Reveal>
+      <Stats />
+      <div className="studio-values">
+        {values.map(([Icon, title, text]) => (
+          <details key={title} name="studio-values">
+            <summary>
+              <Icon size={20} strokeWidth={1.6} />
+              {title}
+              <span aria-hidden="true" />
+            </summary>
+            <p>{text}</p>
+          </details>
+        ))}
       </div>
     </section>
   );
-};
-
-export default About;
+}

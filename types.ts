@@ -1,4 +1,4 @@
-import { LucideIcon } from 'lucide-react';
+import { LucideIcon } from "lucide-react";
 
 export interface Service {
   id: string;
@@ -13,6 +13,7 @@ export interface Project {
   category: string;
   description: string;
   imageUrl: string;
+  imageSrcSet?: string;
   technologies?: string[];
   demoUrl?: string;
   longDescription?: string;
